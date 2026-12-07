@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KOVA Studio — Modern curated tech, audio, workspace, and everyday carry storefront." />
+  <title>KOVA Studio — Precision Tech &amp; Everyday Objects</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Promotions">
+    <p>
+      Free express shipping on orders over <strong>$150</strong> &middot; Use code
+      <button type="button" class="promo-pill" data-promo="SAVE10" title="Click to copy SAVE10">SAVE10</button>
+      for 10% off or
+      <button type="button" class="promo-pill" data-promo="WELCOME15" title="Click to copy WELCOME15">WELCOME15</button>
+      for 15% off
+    </p>
+  </div>
+
+  <!-- Storefront Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="KOVA Studio Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <rect width="32" height="32" rx="8" fill="#111827" />
+            <path d="M9 9v14M9 16l7-7M12.5 12.5L22 23" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="22.5" cy="9.5" r="2.5" fill="#3B82F6" />
+          </svg>
+        </span>
+        <span class="brand-text">KOVA<span class="brand-sub">STUDIO</span></span>
+      </a>
+
+      <!-- Category Quick-Links -->
+      <nav class="header-nav" aria-label="Category quick links">
+        <button type="button" class="nav-link active" data-nav-category="all">All</button>
+        <button type="button" class="nav-link" data-nav-category="Audio">Audio</button>
+        <button type="button" class="nav-link" data-nav-category="Workspace">Workspace</button>
+        <button type="button" class="nav-link" data-nav-category="Wearables">Wearables</button>
+        <button type="button" class="nav-link" data-nav-category="Accessories">Accessories</button>
+      </nav>
+
+      <!-- Live Search & Action Buttons -->
+      <div class="header-actions">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M21 21l-4.35-4.35" stroke-linecap="round" />
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search products, specs..."
+            aria-label="Search products"
+            autocomplete="off"
+          />
+          <button type="button" id="clearSearchBtn" class="search-clear" aria-label="Clear search" hidden>&times;</button>
+        </div>
+
+        <button type="button" id="wishlistBtn" class="icon-action-btn" aria-label="Open wishlist" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 21s-7-4.35-9.33-8.36C.77 9.4 2.38 5 6.4 5c2.2 0 3.92 1.15 5.6 3.09C13.68 6.15 15.4 5 17.6 5c4.02 0 5.63 4.4 3.73 7.64C19 16.65 12 21 12 21z" stroke-linejoin="round" />
+          </svg>
+          <span class="action-label">Saved</span>
+          <span class="badge" id="wishlistBadge">0</span>
+        </button>
+
+        <button type="button" id="cartBtn" class="icon-action-btn cart-trigger" aria-label="Open shopping cart" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 6h15l-1.5 9h-12z" stroke-linejoin="round" />
+            <path d="M6 6L5 3H2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="9.5" cy="20" r="1.5" fill="currentColor" stroke="none" />
+            <circle cx="17.5" cy="20" r="1.5" fill="currentColor" stroke="none" />
+          </svg>
+          <span class="action-label">Cart</span>
+          <span class="badge badge-primary" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Banner -->
+    <section class="hero" aria-label="Featured collection">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-eyebrow">2026 Precision Series</span>
+          <h1>Engineered objects for focused work &amp; sound.</h1>
+          <p class="hero-description">
+            Tactile hardware, acoustic clarity, and minimalist desk essentials built from anodized aluminum and sustainable materials.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#catalog" class="btn btn-primary">Shop Collection</a>
+            <button type="button" id="heroAudioBtn" class="btn btn-secondary">Explore Audio</button>
+          </div>
+          <dl class="hero-trust-metrics">
+            <div>
+              <dt>Free Shipping</dt>
+              <dd>Orders over $150</dd>
+            </div>
+            <div>
+              <dt>2-Year Warranty</dt>
+              <dd>Hardware coverage</dd>
+            </div>
+            <div>
+              <dt>30-Day Trial</dt>
+              <dd>Hassle-free returns</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-card-showcase">
+            <svg viewBox="0 0 440 340" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="heroBg" x1="0" y1="0" x2="440" y2="340" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#EEF2FF" />
+                  <stop offset="100%" stop-color="#E0E7FF" />
+                </linearGradient>
+                <linearGradient id="headbandGrad" x1="120" y1="40" x2="320" y2="180" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1F2937" />
+                  <stop offset="100%" stop-color="#111827" />
+                </linearGradient>
+                <linearGradient id="cupAccent" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#3B82F6" />
+                  <stop offset="100%" stop-color="#1D4ED8" />
+                </linearGradient>
+              </defs>
+              <rect width="440" height="340" rx="24" fill="url(#heroBg)" />
+              <circle cx="350" cy="70" r="85" fill="#C7D2FE" fill-opacity="0.45" />
+              <circle cx="85" cy="275" r="70" fill="#DBEAFE" fill-opacity="0.7" />
+              <!-- Desk Platform -->
+              <ellipse cx="220" cy="282" rx="135" ry="18" fill="#1E293B" fill-opacity="0.12" />
+              <!-- Studio Headphones Showcase -->
+              <path d="M126 175 C126 92, 314 92, 314 175" stroke="url(#headbandGrad)" stroke-width="18" stroke-linecap="round" />
+              <path d="M140 165 C140 105, 300 105, 300 165" stroke="#4B5563" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8" />
+              <!-- Left Ear Cup -->
+              <rect x="96" y="156" width="44" height="92" rx="20" fill="#111827" />
+              <rect x="128" y="164" width="18" height="76" rx="9" fill="#374151" />
+              <circle cx="114" cy="202" r="12" fill="url(#cupAccent)" />
+              <!-- Right Ear Cup -->
+              <rect x="300" y="156" width="44" height="92" rx="20" fill="#111827" />
+              <rect x="294" y="164" width="18" height="76" rx="9" fill="#374151" />
+              <circle cx="326" cy="202" r="12" fill="url(#cupAccent)" />
+              <!-- Floating Spec Pill -->
+              <rect x="24" y="24" width="166" height="44" rx="12" fill="#FFFFFF" fill-opacity="0.92" />
+              <circle cx="46" cy="46" r="8" fill="#10B981" />
+              <text x="64" y="43" fill="#111827" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Aether ANC Studio</text>
+              <text x="64" y="57" fill="#6B7280" font-family="system-ui, sans-serif" font-size="10">48h Battery &middot; Spatial</text>
+              <!-- Floating Price Pill -->
+              <rect x="298" y="268" width="118" height="46" rx="12" fill="#111827" />
+              <text x="316" y="288" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="10">Featured Drop</text>
+              <text x="316" y="304" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">$279.00</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog & Filters -->
+    <section id="catalog" class="catalog-section">
+      <div class="container">
+        <div class="catalog-header">
+          <div>
+            <h2>Curated Catalog</h2>
+            <p class="catalog-subtitle" id="resultsCount">Showing 12 of 12 products</p>
+          </div>
+
+          <div class="catalog-controls-top">
+            <button type="button" id="mobileFilterToggle" class="btn btn-secondary btn-sm mobile-only" aria-expanded="false" aria-controls="filtersSidebar">
+              Filters
+            </button>
+            <label class="sort-control">
+              <span class="sort-label">Sort by</span>
+              <select id="sortSelect" aria-label="Sort products">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating-desc">Top Rated</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="catalog-layout">
+          <!-- Filters Sidebar -->
+          <aside id="filtersSidebar" class="filters-sidebar" aria-label="Product filters">
+            <div class="filters-header">
+              <h3>Filters</h3>
+              <button type="button" id="resetFiltersBtn" class="text-btn">Reset all</button>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="filter-group">
+              <h4>Category</h4>
+              <div class="filter-pills" id="categoryFilterGroup" role="group" aria-label="Filter by category">
+                <button type="button" class="filter-pill active" data-category="all">All</button>
+                <button type="button" class="filter-pill" data-category="Audio">Audio</button>
+                <button type="button" class="filter-pill" data-category="Workspace">Workspace</button>
+                <button type="button" class="filter-pill" data-category="Wearables">Wearables</button>
+                <button type="button" class="filter-pill" data-category="Accessories">Accessories</button>
+              </div>
+            </div>
+
+            <!-- Price Range Filter -->
+            <div class="filter-group">
+              <div class="filter-label-row">
+                <h4>Max Price</h4>
+                <span id="priceValueLabel" class="filter-value">$400</span>
+              </div>
+              <input
+                type="range"
+                id="priceRange"
+                min="30"
+                max="400"
+                step="10"
+                value="400"
+                aria-label="Maximum price filter"
+              />
+              <div class="range-bounds">
+                <span>$30</span>
+                <span>$400</span>
+              </div>
+            </div>
+
+            <!-- Minimum Rating Filter -->
+            <div class="filter-group">
+              <h4>Minimum Rating</h4>
+              <div class="rating-options" id="ratingFilterGroup" role="radiogroup" aria-label="Minimum rating filter">
+                <label class="radio-option">
+                  <input type="radio" name="minRating" value="0" checked />
+                  <span>All ratings</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="minRating" value="4.5" />
+                  <span>4.5 &#9733; &amp; up</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="minRating" value="4.8" />
+                  <span>4.8 &#9733; &amp; up</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Active Promo Tip -->
+            <div class="sidebar-promo-card">
+              <span class="promo-tag">Member Perks</span>
+              <p>Apply <strong>SAVE10</strong> or <strong>WELCOME15</strong> inside your cart drawer at checkout.</p>
+            </div>
+          </aside>
+
+          <!-- Product Grid -->
+          <div class="catalog-main">
+            <div id="activeFilterChips" class="active-chips" hidden></div>
+            <div id="productGrid" class="product-grid" aria-live="polite"></div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state" hidden>
+              <svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="28" cy="28" r="18" />
+                <path d="M41 41l13 13" stroke-linecap="round" />
+                <path d="M22 28h12" stroke-linecap="round" />
+              </svg>
+              <h3>No matching products found</h3>
+              <p>Try broadening your search terms, raising the price limit, or clearing active filters.</p>
+              <button type="button" id="emptyResetBtn" class="btn btn-primary">Reset All Filters</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">KOVA<span class="brand-sub">STUDIO</span></span>
+        <p>Minimalist hardware &amp; everyday carry crafted for creators, engineers, and audiophiles.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Categories</h4>
+          <ul>
+            <li><button type="button" class="footer-link-btn" data-nav-category="Audio">Audio</button></li>
+            <li><button type="button" class="footer-link-btn" data-nav-category="Workspace">Workspace</button></li>
+            <li><button type="button" class="footer-link-btn" data-nav-category="Wearables">Wearables</button></li>
+            <li><button type="button" class="footer-link-btn" data-nav-category="Accessories">Accessories</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Store Perks</h4>
+          <ul>
+            <li>Free shipping over $150</li>
+            <li>Promo: SAVE10 / WELCOME15</li>
+            <li>2-year hardware warranty</li>
+            <li>Simulated instant checkout</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 KOVA Studio. Built with HTML, CSS &amp; Vanilla JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- Modal Backdrop -->
+  <div id="overlayBackdrop" class="overlay-backdrop" hidden></div>
+
+  <!-- Product Quick View Modal -->
+  <div id="quickViewModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="qvTitle" hidden>
+    <div class="modal-card quick-view-card">
+      <button type="button" class="modal-close" data-close-modal="quickViewModal" aria-label="Close quick view">&times;</button>
+      <div class="quick-view-grid">
+        <div class="qv-media" id="qvMedia"></div>
+        <div class="qv-details">
+          <div class="qv-meta-row">
+            <span class="qv-category" id="qvCategory"></span>
+            <span class="qv-badge" id="qvBadge" hidden></span>
+          </div>
+          <h2 id="qvTitle"></h2>
+          <div class="qv-rating" id="qvRating"></div>
+          <div class="qv-price-row">
+            <span class="qv-price" id="qvPrice"></span>
+            <span class="qv-original-price" id="qvOriginalPrice" hidden></span>
+          </div>
+          <p class="qv-description" id="qvDescription"></p>
+
+          <div class="qv-variants">
+            <span class="qv-section-label">Finish: <strong id="qvSelectedVariantName"></strong></span>
+            <div class="swatch-row" id="qvSwatches"></div>
+          </div>
+
+          <div class="qv-specs">
+            <span class="qv-section-label">Key Specifications</span>
+            <ul id="qvSpecsList"></ul>
+          </div>
+
+          <div class="qv-actions">
+            <button type="button" id="qvAddToCartBtn" class="btn btn-primary btn-grow">Add to Cart</button>
+            <button type="button" id="qvWishlistBtn" class="btn btn-secondary" aria-label="Toggle wishlist">
+              <span id="qvWishlistIcon">&#9825;</span>
+              <span id="qvWishlistText">Save</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <aside id="cartDrawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" hidden>
+    <div class="drawer-header">
+      <h2 id="cartDrawerTitle">Your Cart (<span id="cartDrawerCount">0</span>)</h2>
+      <button type="button" class="modal-close" data-close-drawer="cartDrawer" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer"></div>
+
+    <div class="drawer-footer" id="cartFooter">
+      <!-- Promo Code Form -->
+      <form id="promoForm" class="promo-form" novalidate>
+        <label for="promoInput" class="sr-only">Promo code</label>
+        <input type="text" id="promoInput" placeholder="Promo code (SAVE10, WELCOME15)" autocomplete="off" />
+        <button type="submit" class="btn btn-secondary btn-sm">Apply</button>
+      </form>
+      <div id="promoAppliedRow" class="promo-applied" hidden>
+        <span>Code <strong id="promoAppliedCode"></strong> applied (<span id="promoDiscountPct"></span>% off)</span>
+        <button type="button" id="removePromoBtn" class="text-btn">Remove</button>
+      </div>
+      <p id="promoFeedback" class="promo-feedback" aria-live="polite"></p>
+
+      <!-- Totals -->
+      <dl class="cart-totals">
+        <div>
+          <dt>Subtotal</dt>
+          <dd id="cartSubtotal">$0.00</dd>
+        </div>
+        <div id="cartDiscountRow" hidden>
+          <dt>Discount</dt>
+          <dd class="text-success" id="cartDiscount">-$0.00</dd>
+        </div>
+        <div>
+          <dt>Shipping</dt>
+          <dd id="cartShipping">$0.00</dd>
+        </div>
+        <div class="cart-total-row">
+          <dt>Total</dt>
+          <dd id="cartTotal">$0.00</dd>
+        </div>
+      </dl>
+
+      <button type="button" id="checkoutOpenBtn" class="btn btn-primary btn-full">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Slide-Over Wishlist Drawer -->
+  <aside id="wishlistDrawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="wishlistDrawerTitle" hidden>
+    <div class="drawer-header">
+      <h2 id="wishlistDrawerTitle">Saved Items (<span id="wishlistDrawerCount">0</span>)</h2>
+      <button type="button" class="modal-close" data-close-drawer="wishlistDrawer" aria-label="Close wishlist">&times;</button>
+    </div>
+    <div class="drawer-body" id="wishlistItemsContainer"></div>
+  </aside>
+
+  <!-- Simulated Checkout & Payment Modal -->
+  <div id="checkoutModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle" hidden>
+    <div class="modal-card checkout-card">
+      <button type="button" class="modal-close" data-close-modal="checkoutModal" aria-label="Close checkout">&times;</button>
+
+      <!-- Checkout Form View -->
+      <div id="checkoutFormView">
+        <div class="checkout-header">
+          <h2 id="checkoutModalTitle">Checkout</h2>
+          <p>Simulated instant checkout &mdash; no real payment is processed.</p>
+        </div>
+
+        <div class="checkout-layout">
+          <form id="checkoutForm" class="checkout-form" novalidate>
+            <fieldset class="checkout-fieldset">
+              <legend>Shipping Details</legend>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="shipName">Full Name</label>
+                  <input type="text" id="shipName" name="shipName" placeholder="Alex Morgan" required />
+                  <span class="field-error" data-error-for="shipName"></span>
+                </div>
+                <div class="form-field">
+                  <label for="shipEmail">Email Address</label>
+                  <input type="email" id="shipEmail" name="shipEmail" placeholder="alex@example.com" required />
+                  <span class="field-error" data-error-for="shipEmail"></span>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="shipAddress">Street Address</label>
+                <input type="text" id="shipAddress" name="shipAddress" placeholder="742 Evergreen Terrace, Apt 4B" required />
+                <span class="field-error" data-error-for="shipAddress"></span>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="shipCity">City</label>
+                  <input type="text" id="shipCity" name="shipCity" placeholder="San Francisco" required />
+                  <span class="field-error" data-error-for="shipCity"></span>
+                </div>
+                <div class="form-field">
+                  <label for="shipZip">Postal Code</label>
+                  <input type="text" id="shipZip" name="shipZip" placeholder="94107" required />
+                  <span class="field-error" data-error-for="shipZip"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="checkout-fieldset">
+              <legend>Payment Method</legend>
+              <div class="payment-tabs" role="tablist" aria-label="Payment method">
+                <button type="button" class="payment-tab active" role="tab" aria-selected="true" data-payment-tab="card">Card</button>
+                <button type="button" class="payment-tab" role="tab" aria-selected="false" data-payment-tab="upi">UPI</button>
+                <button type="button" class="payment-tab" role="tab" aria-selected="false" data-payment-tab="cod">Cash on Delivery</button>
+              </div>
+
+              <!-- Card Panel -->
+              <div id="paymentPanelCard" class="payment-panel">
+                <div class="form-field">
+                  <label for="cardNumber">Card Number</label>
+                  <input type="text" id="cardNumber" name="cardNumber" inputmode="numeric" maxlength="19" placeholder="4532 8910 2345 6789" />
+                  <span class="field-error" data-error-for="cardNumber"></span>
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="cardExpiry">Expiry (MM/YY)</label>
+                    <input type="text" id="cardExpiry" name="cardExpiry" inputmode="numeric" maxlength="5" placeholder="08/29" />
+                    <span class="field-error" data-error-for="cardExpiry"></span>
+                  </div>
+                  <div class="form-field">
+                    <label for="cardCvv">CVV</label>
+                    <input type="password" id="cardCvv" name="cardCvv" inputmode="numeric" maxlength="4" placeholder="123" />
+                    <span class="field-error" data-error-for="cardCvv"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- UPI Panel -->
+              <div id="paymentPanelUpi" class="payment-panel" hidden>
+                <div class="form-field">
+                  <label for="upiId">UPI ID</label>
+                  <input type="text" id="upiId" name="upiId" placeholder="alexmorgan@okaxis" />
+                  <span class="field-error" data-error-for="upiId"></span>
+                </div>
+                <p class="panel-note">Enter a valid UPI handle (e.g. username@bank) to simulate instant UPI authorization.</p>
+              </div>
+
+              <!-- COD Panel -->
+              <div id="paymentPanelCod" class="payment-panel" hidden>
+                <p class="panel-note">Pay in cash or via contactless terminal upon delivery. No upfront card or UPI details required.</p>
+                <div class="form-field">
+                  <label for="codNote">Delivery Instructions (Optional)</label>
+                  <input type="text" id="codNote" name="codNote" placeholder="Leave with building concierge" />
+                </div>
+              </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn-primary btn-full">Place Order &mdash; <span id="checkoutSubmitTotal">$0.00</span></button>
+          </form>
+
+          <!-- Checkout Order Summary -->
+          <aside class="checkout-summary" aria-label="Order summary">
+            <h3>Order Summary</h3>
+            <div id="checkoutSummaryItems" class="summary-items"></div>
+            <dl class="cart-totals">
+              <div>
+                <dt>Subtotal</dt>
+                <dd id="coSubtotal">$0.00</dd>
+              </div>
+              <div id="coDiscountRow" hidden>
+                <dt>Discount</dt>
+                <dd class="text-success" id="coDiscount">-$0.00</dd>
+              </div>
+              <div>
+                <dt>Shipping</dt>
+                <dd id="coShipping">$0.00</dd>
+              </div>
+              <div class="cart-total-row">
+                <dt>Total</dt>
+                <dd id="coTotal">$0.00</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Confirmation Receipt View -->
+      <div id="checkoutReceiptView" class="receipt-view" hidden>
+        <div class="receipt-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="52" height="52" fill="none">
+            <circle cx="24" cy="24" r="22" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5" />
+            <path d="M15 24.5l6 6 12-13" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h2>Order Confirmed!</h2>
+        <p class="receipt-subtitle">Thank you for your order. A simulated confirmation has been generated below.</p>
+
+        <div class="receipt-card">
+          <div class="receipt-meta">
+            <div>
+              <span>Order ID</span>
+              <strong id="receiptOrderId"></strong>
+            </div>
+            <div>
+              <span>Date</span>
+              <strong id="receiptDate"></strong>
+            </div>
+            <div>
+              <span>Payment</span>
+              <strong id="receiptPayment"></strong>
+            </div>
+            <div>
+              <span>Total Paid</span>
+              <strong id="receiptTotal"></strong>
+            </div>
+          </div>
+          <div class="receipt-shipping">
+            <span>Shipping to:</span>
+            <p id="receiptAddress"></p>
+          </div>
+          <div class="receipt-items" id="receiptItems"></div>
+        </div>
+
+        <button type="button" id="continueShoppingBtn" class="btn btn-primary">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
